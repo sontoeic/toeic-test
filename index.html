@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ETS 2019 — Hệ thống thi thử</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen">
+
+  <!-- ================================================================ -->
+  <!-- TEST SCREEN                                                       -->
+  <!-- ================================================================ -->
+  <div id="testScreen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-20">
+      <div class="max-w-[1500px] mx-auto flex items-center justify-between px-6 py-4">
+        <button id="restartBtn" class="flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors text-sm font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          Đóng
+        </button>
+
+        <div class="flex items-center gap-2 text-gray-800 font-semibold">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          ETS 2019
+        </div>
+
+        <div id="reviewBadge" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full">
+          Đang xem lại bài thi
+        </div>
+        <span class="text-sm text-gray-400" id="headerCountLabel">30 câu hỏi</span>
+      </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="bg-gray-50 border-b border-gray-200">
+      <div class="max-w-[1500px] mx-auto flex items-center justify-between px-6 py-3">
+        <div class="flex items-center gap-2">
+          <button class="flex items-center gap-1.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-full px-3.5 py-1.5 hover:border-gray-300 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            Timed
+          </button>
+          <button class="flex items-center gap-1.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-full px-3.5 py-1.5 hover:border-gray-300 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+            Speed
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="submitBtn" class="flex items-center gap-1.5 text-sm font-bold text-white bg-rose-500 hover:bg-rose-600 rounded-full px-4 py-1.5 transition-colors shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+            Nộp bài
+          </button>
+          <span class="flex items-center gap-1.5 text-sm font-bold text-blue-600 bg-blue-50 rounded-full px-3.5 py-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 01.359.852L12.982 9.75h7.268a.75.75 0 01.548 1.262l-10.5 11.25a.75.75 0 01-1.272-.71l1.992-7.302H3.75a.75.75 0 01-.548-1.262l10.5-11.25a.75.75 0 01.913-.143z" clip-rule="evenodd" /></svg>
+            10 XP
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress row -->
+    <div class="max-w-[1500px] mx-auto px-6 pt-5 pb-2">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">
+          <span id="currentIndexLabel">1</span>
+        </span>
+        <span class="text-gray-400">/ <span id="totalLabel">30</span></span>
+        <span class="flex items-center gap-1 text-amber-500 font-semibold">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.446a1 1 0 00-.363 1.118l1.287 3.957c.3.922-.755 1.688-1.538 1.118l-3.367-2.445a1 1 0 00-1.176 0l-3.367 2.445c-.783.57-1.838-.196-1.539-1.118l1.287-3.957a1 1 0 00-.363-1.118L2.063 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.285-3.958z"/></svg>
+          <span id="accuracyLabel">100%</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main content: 2-column layout -->
+    <main class="max-w-[1500px] mx-auto px-6 pb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6">
+
+        <!-- LEFT: Question card -->
+        <section class="card p-8 fade-in" id="questionCard">
+          <h1 id="questionText" class="text-xl md:text-2xl text-gray-800 leading-relaxed mb-8 font-medium"></h1>
+
+          <div id="optionsList" class="flex flex-col gap-3.5"></div>
+
+          <button id="checkBtn" class="w-full mt-8 flex items-center justify-center gap-2 text-gray-500 font-semibold bg-gray-100 hover:bg-gray-200 rounded-2xl py-4 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            Kiểm tra
+          </button>
+        </section>
+
+        <!-- RIGHT: Explanation panel -->
+        <aside class="card p-8 fade-in" id="explanationPanel">
+          <div id="explanationPlaceholder" class="h-full min-h-[240px] flex flex-col items-center justify-center text-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" /></svg>
+            </div>
+            <p class="text-gray-400 text-sm max-w-[240px]">Chọn đáp án để xem phần giải thích, dịch nghĩa và từ vựng tại đây.</p>
+          </div>
+          <div id="explanationContent" class="hidden"></div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer pagination -->
+    <footer class="bg-white border-t border-gray-200 sticky bottom-0 z-20">
+      <div class="max-w-[1500px] mx-auto flex items-center gap-2 px-6 py-3 overflow-x-auto">
+        <button id="prevPageBtn" class="flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-30 disabled:pointer-events-none flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+        </button>
+
+        <div id="pagination" class="flex items-center gap-2 overflow-x-auto"></div>
+
+        <button id="nextPageBtn" class="flex items-center justify-center w-9 h-9 rounded-full border border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-600 transition-colors disabled:opacity-30 flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- RESULT SCREEN                                                     -->
+  <!-- ================================================================ -->
+  <div id="resultScreen" class="hidden min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="card w-full max-w-md p-10 text-center fade-in">
+
+      <p class="text-sm font-bold text-blue-600 uppercase tracking-wide mb-6">Kết quả bài thi</p>
+
+      <div class="relative w-32 h-32 mx-auto mb-6">
+        <svg width="120" height="120" viewBox="0 0 120 120" class="mx-auto">
+          <circle class="score-ring-bg" cx="60" cy="60" r="54"></circle>
+          <circle id="scoreRing" class="score-ring" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="scorePercentLabel" class="text-2xl font-extrabold text-gray-800">0%</span>
+        </div>
+      </div>
+
+      <h2 class="text-lg text-gray-500 mb-1">Bạn đã trả lời đúng</h2>
+      <p id="scoreValue" class="text-4xl font-extrabold text-gray-900 mb-4">0/30</p>
+      <p id="scoreMessage" class="text-gray-600 mb-8 leading-relaxed"></p>
+
+      <div class="flex flex-col gap-3">
+        <button id="retakeBtn" class="result-btn w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl py-3.5 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg>
+          Thi lại (Random 30 câu mới)
+        </button>
+        <button id="reviewResultBtn" class="result-btn w-full flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl py-3.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          Xem lại bài đã thi (Review)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================ -->
+  <!-- SCRIPTS — questionBank (data.js) PHẢI load trước script.js        -->
+  <!-- ================================================================ -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
